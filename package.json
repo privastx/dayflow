@@ -1,0 +1,12 @@
+{
+  "name": "dayflow",
+  "version": "1.0.0",
+  "description": "A simple single-day scheduler for beginners to learn software development",
+  "main": "backend/api.js",
+  "scripts": {
+    "start": "node backend/api.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}
