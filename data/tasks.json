@@ -1,6 +1,6 @@
 {
   "name": "Bob",
-  "current_task": "",
+  "current_task": "wake up",
   "tasks": [
     {
       "id": 1,
@@ -12,6 +12,60 @@
       "id": 2,
       "task_name": "eat breakfast",
       "hour": "07:10",
+      "completed": false
+    },
+    {
+      "id": 3,
+      "task_name": "brush teeth",
+      "hour": "07:30",
+      "completed": false
+    },
+    {
+      "id": 4,
+      "task_name": "drive to work",
+      "hour": "08:00",
+      "completed": false
+    },
+    {
+      "id": 5,
+      "task_name": "check in to work",
+      "hour": "08:30",
+      "completed": false
+    },
+    {
+      "id": 6,
+      "task_name": "work",
+      "hour": "09:00",
+      "completed": false
+    },
+    {
+      "id": 7,
+      "task_name": "lunch",
+      "hour": "12:00",
+      "completed": false
+    },
+    {
+      "id": 8,
+      "task_name": "work",
+      "hour": "13:00",
+      "completed": false
+    },
+    {
+      "id": 9,
+      "task_name": "leave to go home",
+      "hour": "17:00",
+      "completed": false
+    },
+    {
+      "id": 10,
+      "task_name": "dinner",
+      "hour": "18:00",
+      "completed": false
+    },
+    {
+      "id": 11,
+      "task_name": "sleep",
+      "hour": "22:00",
       "completed": false
     }
   ]
