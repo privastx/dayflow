@@ -8,6 +8,50 @@ var tasks = [];
 document.addEventListener('DOMContentLoaded', function () {
   // Load tasks from the backend API
   loadTasks();
+
+  // Attach form submission handler
+  var form = document.getElementById('taskForm');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    // Get the input values
+    var taskNameInput = document.getElementById('taskName');
+    var taskHourInput = document.getElementById('taskHour');
+
+    var taskName = taskNameInput.value.trim();
+    var hour = taskHourInput.value;
+
+    // Send the new task to the server
+    fetch('/api/tasks', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        task_name: taskName,
+        hour: hour
+      })
+    })
+      .then(function (response) {
+        return response.json();
+      })
+      .then(function () {
+        // Clear the form inputs
+        taskNameInput.value = '';
+        taskHourInput.value = '';
+        // Reload tasks to show the new one
+        loadTasks();
+      })
+      .catch(function (error) {
+        console.error('Error adding task:', error);
+      });
+  });
+
+  // Attach refresh button handler
+  var refreshBtn = document.getElementById('refreshBtn');
+  refreshBtn.addEventListener('click', function () {
+    loadTasks();
+  });
 });
 
 // Fetch tasks from the API and update the page
@@ -75,8 +119,10 @@ function renderTasks() {
     time.className = 'task-time';
     time.textContent = task.hour;
 
-    // Add name and time to the info container
+    // Add name and time to the info container with a space between them
     info.appendChild(name);
+    var space = document.createTextNode(' ');
+    info.appendChild(space);
     info.appendChild(time);
 
     // Create buttons container

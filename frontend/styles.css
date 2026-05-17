@@ -130,6 +130,7 @@ button:hover {
 
 .task-name {
   font-weight: 500;
+  margin-right: 12px;
 }
 
 .task-time {
@@ -182,4 +183,17 @@ footer {
   color: #aaa;
   padding: 20px;
   font-style: italic;
+}
+
+/* Refresh button */
+.refresh-section {
+  text-align: center;
+}
+
+.refresh-section button {
+  background-color: #27ae60;
+}
+
+.refresh-section button:hover {
+  background-color: #219a52;
 }
