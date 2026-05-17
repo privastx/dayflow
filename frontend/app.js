@@ -90,7 +90,12 @@ function renderTasks() {
   }
 
   // Loop through each task and create an HTML list item
-  tasks.forEach(function (task) {
+  // Sort tasks by time before rendering
+  var sortedTasks = tasks.slice().sort(function (a, b) {
+    return a.hour.localeCompare(b.hour);
+  });
+
+  sortedTasks.forEach(function (task) {
     // Create a list item element for this task
     var li = document.createElement('li');
     li.className = 'task-item' + (task.completed ? ' completed' : '');

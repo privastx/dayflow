@@ -101,6 +101,29 @@ button:hover {
   list-style: none;
 }
 
+.task-list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.task-list-header h2 {
+  font-size: 1.2rem;
+  color: #2c3e50;
+  margin-bottom: 0;
+}
+
+.task-list-header button {
+  padding: 5px 12px;
+  font-size: 0.85rem;
+  background-color: #27ae60;
+}
+
+.task-list-header button:hover {
+  background-color: #219a52;
+}
+
 .task-item {
   display: flex;
   align-items: center;
@@ -183,17 +206,4 @@ footer {
   color: #aaa;
   padding: 20px;
   font-style: italic;
-}
-
-/* Refresh button */
-.refresh-section {
-  text-align: center;
-}
-
-.refresh-section button {
-  background-color: #27ae60;
-}
-
-.refresh-section button:hover {
-  background-color: #219a52;
 }
