@@ -144,7 +144,7 @@ button:hover {
   background-color: #f9f9f9;
 }
 
-.task-item.current-time {
+.task-item.current-task {
   background-color: #fff3cd;
   border-left: 4px solid #f39c12;
 }
@@ -203,6 +203,14 @@ button:hover {
 
 .btn-delete:hover {
   background-color: #c0392b;
+}
+
+.btn-complete {
+  background-color: #27ae60;
+}
+
+.btn-complete:hover {
+  background-color: #219a52;
 }
 
 /* Footer */

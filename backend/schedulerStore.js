@@ -150,6 +150,74 @@ function toggleComplete(taskId) {
   return task;
 }
 
+// Set the current task by name
+// This function updates the current_task field in the data
+function setCurrentTask(taskName) {
+  var data = loadTasks();
+
+  // Check if the task name exists in the task list
+  var taskExists = data.tasks.some(function (task) {
+    return task.task_name === taskName;
+  });
+
+  // Only update if the task exists
+  if (taskExists) {
+    data.current_task = taskName;
+  } else {
+    // Clear current_task if the task doesn't exist
+    data.current_task = '';
+  }
+
+  // Save the updated data
+  saveTasks(data);
+
+  return data.current_task;
+}
+
+// Check if the current time matches any task and update current_task
+// This function uses the time passed from the frontend to avoid clock mismatch
+function checkAndUpdateCurrentTime(currentTime) {
+  var data = loadTasks();
+
+  // Use the time from the frontend if provided, otherwise fall back to server time
+  if (!currentTime) {
+    var formatter = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'America/Chicago',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false
+    });
+    var parts = formatter.formatToParts(new Date());
+    var hours = parts.find(function (p) { return p.type === 'hour'; }).value;
+    var minutes = parts.find(function (p) { return p.type === 'minute'; }).value;
+    currentTime = hours + ':' + minutes;
+  }
+
+  // Sort tasks by hour to find the latest task that is <= current time
+  var sortedTasks = data.tasks.slice().sort(function (a, b) {
+    return a.hour.localeCompare(b.hour);
+  });
+
+  // Find the task with the latest hour that is <= current time
+  var currentTask = null;
+  for (var i = 0; i < sortedTasks.length; i++) {
+    if (sortedTasks[i].hour <= currentTime) {
+      currentTask = sortedTasks[i];
+    } else {
+      break;
+    }
+  }
+
+  // Update current_task if a matching task is found
+  if (currentTask) {
+    data.current_task = currentTask.task_name;
+    saveTasks(data);
+    return currentTask.task_name;
+  }
+
+  return null;
+}
+
 // Save tasks to the JSON file
 // This function converts the JavaScript object back to JSON text and writes it to disk
 function saveTasks(data) {
@@ -170,5 +238,7 @@ module.exports = {
   updateTask: updateTask,
   deleteTask: deleteTask,
   toggleComplete: toggleComplete,
+  setCurrentTask: setCurrentTask,
+  checkAndUpdateCurrentTime: checkAndUpdateCurrentTime,
   saveTasks: saveTasks
 };

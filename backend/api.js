@@ -22,10 +22,13 @@ app.use(express.static(path.join(__dirname, '..', 'frontend')));
 // Returns all tasks as a JSON response
 app.get('/api/tasks', function (req, res) {
   // Get tasks from the store
-  var tasks = schedulerStore.getTasks();
+  var data = schedulerStore.loadTasks();
 
-  // Send the tasks back as JSON
-  res.json({ tasks: tasks });
+  // Send the tasks and current_task back as JSON
+  res.json({
+    tasks: data.tasks,
+    current_task: data.current_task
+  });
 });
 
 // POST /api/tasks
@@ -111,6 +114,33 @@ app.patch('/api/tasks/:id/complete', function (req, res) {
   res.json(updatedTask);
 });
 
+// PATCH /api/tasks/current
+// Updates the current_task field by task name
+app.patch('/api/tasks/current', function (req, res) {
+  var taskName = req.body.task_name;
+
+  // Validate that we have a task name
+  if (!taskName) {
+    res.status(400).json({ error: 'task_name is required' });
+    return;
+  }
+
+  // Set the current task using the store
+  var result = schedulerStore.setCurrentTask(taskName);
+
+  // Send back the updated current_task
+  res.json({ current_task: result });
+});
+
+// POST /api/tasks/check-time
+// Checks if the current time matches any task and updates current_task
+app.post('/api/tasks/check-time', function (req, res) {
+  var result = schedulerStore.checkAndUpdateCurrentTime(req.body.current_time);
+
+  // Send back the updated current_task (or null if no match)
+  res.json({ current_task: result });
+});
+
 // Start the server and listen on port 3000
 var PORT = 3000;
 app.listen(PORT, function () {
@@ -121,4 +151,6 @@ app.listen(PORT, function () {
   console.log('  PUT    /api/tasks/:id      - Update a task');
   console.log('  DELETE /api/tasks/:id      - Delete a task');
   console.log('  PATCH  /api/tasks/:id/complete - Toggle task completion');
+  console.log('  PATCH  /api/tasks/current  - Set current task by name');
+  console.log('  POST   /api/tasks/check-time - Check and update current time');
 });
