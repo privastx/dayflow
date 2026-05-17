@@ -39,6 +39,14 @@ header h1 {
   font-size: 0.9rem;
 }
 
+#clock {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #2c3e50;
+  margin-top: 10px;
+  font-family: 'Courier New', Courier, monospace;
+}
+
 /* Sections */
 section {
   background: #fff;
@@ -134,6 +142,11 @@ button:hover {
 
 .task-item:hover {
   background-color: #f9f9f9;
+}
+
+.task-item.current-time {
+  background-color: #fff3cd;
+  border-left: 4px solid #f39c12;
 }
 
 .task-item:last-child {

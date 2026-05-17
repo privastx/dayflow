@@ -9,6 +9,10 @@ document.addEventListener('DOMContentLoaded', function () {
   // Load tasks from the backend API
   loadTasks();
 
+  // Start the clock
+  updateClock();
+  setInterval(updateClock, 1000);
+
   // Attach form submission handler
   var form = document.getElementById('taskForm');
   form.addEventListener('submit', function (e) {
@@ -236,4 +240,49 @@ function editTask(taskId) {
     .catch(function (error) {
       console.error('Error updating task:', error);
     });
+}
+
+// Update the clock display with current CST time
+function updateClock() {
+  // Get current time in CST (UTC-6)
+  var now = new Date();
+  var utc = now.getTime() + now.getTimezoneOffset() * 60000;
+  var cstTime = new Date(utc - 6 * 3600000);
+
+  // Format the time as HH:MM:SS
+  var hours = cstTime.getHours();
+  var minutes = cstTime.getMinutes();
+  var seconds = cstTime.getSeconds();
+
+  // Add leading zeros
+  var timeString =
+    (hours < 10 ? '0' + hours : hours) +
+    ':' +
+    (minutes < 10 ? '0' + minutes : minutes) +
+    ':' +
+    (seconds < 10 ? '0' + seconds : seconds);
+
+  // Update the clock element
+  var clockElement = document.getElementById('clock');
+  clockElement.textContent = timeString;
+
+  // Highlight the task that matches the current time
+  highlightCurrentTime(timeString.substring(0, 5));
+}
+
+// Highlight the task row that matches the current time
+function highlightCurrentTime(currentTime) {
+  var taskItems = document.querySelectorAll('.task-item');
+  taskItems.forEach(function (item) {
+    // Remove the current-time class from all items
+    item.classList.remove('current-time');
+
+    // Get the time displayed on this task
+    var taskTime = item.querySelector('.task-time').textContent;
+
+    // If this task's time matches the current time, highlight it
+    if (taskTime === currentTime) {
+      item.classList.add('current-time');
+    }
+  });
 }
