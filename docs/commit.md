@@ -30,4 +30,22 @@ Each commit introduces **ONE** major software engineering concept.
 
 13. **Connect frontend to API** — Replace file reads with `fetch()` calls, introduce HTTP request/response cycle
 
-14. **Add request/data flow documentation** — Update `README.md` with architecture diagrams, data flow explanation
+14. **Add time-based task highlighting** — Implement auto-detection of current task based on time:
+    - Add `checkAndUpdateCurrentTime()` to `schedulerStore.js` — finds task with latest `hour <= currentTime`
+    - Add `POST /api/tasks/check-time` endpoint to `api.js`
+    - Add `checkCurrentTime()` to `frontend/app.js` — calculates current time, sends to backend, reloads tasks
+    - Add `current-task` CSS class to highlight the active task row
+    - Frontend calculates time using `Intl.DateTimeFormat` with `timeZone: 'America/Chicago'`
+    - Frontend sends time to backend to avoid clock mismatch between client and server
+    - Check runs on page load, every 10 seconds, after adding/deleting tasks, and on Refresh button click
+
+15. **Add clock display** — Show live clock in header:
+    - Add `getCurrentCSTTimeString()` helper to `frontend/app.js` using `Intl.DateTimeFormat`
+    - Add `updateClock()` function that updates the clock every second
+    - Add clock element to `frontend/index.html`
+
+16. **Add manual current task setting** — Allow setting `current_task` by name:
+    - Add `setCurrentTask()` to `schedulerStore.js`
+    - Add `PATCH /api/tasks/current` endpoint to `api.js`
+
+17. **Add request/data flow documentation** — Update `README.md` with architecture diagrams, data flow explanation
