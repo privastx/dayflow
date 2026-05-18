@@ -147,6 +147,16 @@ npm start
 
 Visit `http://localhost:3000` in your browser.
 
+### Optional: Install Node.js with nvm
+
+If you don't have Node.js installed, [nvm](https://github.com/nvm-sh/nvm#installing-and-updating) is a convenient way to manage versions:
+
+```bash
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.4/install.sh | bash
+source ~/.bashrc
+nvm install --lts
+```
+
 ## Learning Path
 
 This project was built incrementally through Git commits. Each commit introduces one new concept:
