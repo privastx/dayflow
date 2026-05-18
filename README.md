@@ -2,6 +2,8 @@
 
 A simple single-day scheduler designed to teach software development concepts.
 
+![Screenshot](screenshot.png)
+
 ## Overview
 
 DayFlow is a web application that helps you plan your daily tasks. It was built as an educational project to demonstrate fundamental software engineering concepts including:
